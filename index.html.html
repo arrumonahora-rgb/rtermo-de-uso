@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <!-- Configurações básicas de codificação e viewport responsivo -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termos de Serviço e Uso — Arrumo na hora</title>
+
+  <!-- Fonte Inter via Google Fonts para leitura limpa e moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Estilos específicos para barra de progresso e impressão/PDF -->
+  <style>
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-full {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Barra fixa de progresso de leitura no topo da página -->
+  <div class="no-print fixed top-0 left-0 right-0 z-50 h-1 bg-slate-200/80 backdrop-blur-sm" aria-hidden="true">
+    <div id="reading-progress" class="h-full w-0 bg-gradient-to-r from-blue-600 to-indigo-600 transition-[width] duration-75 ease-out"></div>
+  </div>
+
+  <!-- Cabeçalho superior -->
+  <header class="no-print sticky top-1 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Identidade da plataforma -->
+      <a href="#" class="flex items-center gap-2.5 min-w-0 group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm group-hover:bg-blue-700 transition-colors shrink-0">
+          <!-- Ícone SVG limpo de documento/escudo -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </span>
+        <div class="truncate">
+          <span class="block text-sm sm:text-base font-bold text-slate-900 truncate">Arrumo na hora</span>
+          <span class="block text-xs text-slate-500 truncate">Central Jurídica e de Transparência</span>
+        </div>
+      </a>
+
+      <!-- Ações rápidas: Imprimir / Salvar em PDF -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="print-btn"
+          class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-300 rounded-xl shadow-xs transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
+          aria-label="Imprimir ou salvar Termos de Serviço em PDF"
+        >
+          <svg class="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Imprimir / Salvar PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- Menu lateral / Índice de navegação rápida (Desktop sticky + Mobile compacto) -->
+      <aside class="no-print lg:col-span-4 lg:sticky lg:top-24" aria-label="Índice das seções">
+        <nav class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Navegação Rápida
+            </h2>
+            <span class="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+              5 seções
+            </span>
+          </div>
+
+          <ul class="space-y-1" id="toc-list">
+            <li>
+              <a href="#secao-1" data-toc-link="secao-1" class="toc-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold flex items-center justify-center shrink-0">1</span>
+                <span class="truncate">1. Acesso e Conta</span>
+              </a>
+            </li>
+            <li>
+              <a href="#secao-2" data-toc-link="secao-2" class="toc-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold flex items-center justify-center shrink-0">2</span>
+                <span class="truncate">2. Uso Adequado</span>
+              </a>
+            </li>
+            <li>
+              <a href="#secao-3" data-toc-link="secao-3" class="toc-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold flex items-center justify-center shrink-0">3</span>
+                <span class="truncate">3. Privacidade e Proteção de Dados (LGPD)</span>
+              </a>
+            </li>
+            <li>
+              <a href="#secao-4" data-toc-link="secao-4" class="toc-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold flex items-center justify-center shrink-0">4</span>
+                <span class="truncate">4. Disponibilidade e Alterações</span>
+              </a>
+            </li>
+            <li>
+              <a href="#secao-5" data-toc-link="secao-5" class="toc-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold flex items-center justify-center shrink-0">5</span>
+                <span class="truncate">5. Contato</span>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Atalho de suporte no menu lateral -->
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <p class="text-xs text-slate-500 mb-3 leading-relaxed">
+              Precisa falar diretamente com o responsável pela plataforma?
+            </p>
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-2">
+              <a
+                href="mailto:eduardodarosajr@gmail.com"
+                class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors"
+              >
+                <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Enviar E-mail</span>
+              </a>
+              <a
+                href="https://wa.me/5511993432643"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Documento principal dos Termos de Serviço e Uso -->
+      <article class="print-full lg:col-span-8 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-10 lg:p-12">
+        <!-- Cabeçalho do documento -->
+        <div class="pb-7 border-b border-slate-200">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-4">
+            <span>Última atualização: Dezembro de 2026</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
+            TERMOS DE SERVIÇO E USO
+          </h1>
+          <p class="mt-4 text-base sm:text-[17px] leading-relaxed text-slate-700">
+            Bem-vindo à plataforma <strong class="font-semibold text-slate-900">Arrumo na hora</strong> (ou [Nome do seu Sistema]). Ao acessar ou fazer login em nossa aplicação, você concorda em cumprir estes Termos de Serviço.
+          </p>
+        </div>
+
+        <!-- Corpo das cláusulas -->
+        <div class="mt-8 space-y-9 text-base sm:text-[17px] leading-relaxed text-slate-700">
+
+          <!-- Seção 1 -->
+          <section id="secao-1" class="scroll-mt-24">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 text-blue-700 text-sm font-bold shrink-0">1</span>
+              <span>1. Acesso e Conta</span>
+            </h2>
+            <p class="mb-3.5">
+              O acesso ao sistema é pessoal e intransferível. Você é responsável por manter a confidencialidade das suas credenciais de login (usuário e senha) e por todas as atividades realizadas em sua conta.
+            </p>
+            <p>
+              Caso suspeite de qualquer uso não autorizado da sua conta, notifique o suporte imediatamente.
+            </p>
+          </section>
+
+          <!-- Seção 2 -->
+          <section id="secao-2" class="scroll-mt-24 pt-6 border-t border-slate-100">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 text-blue-700 text-sm font-bold shrink-0">2</span>
+              <span>2. Uso Adequado</span>
+            </h2>
+            <p class="mb-3.5">
+              Você concorda em utilizar a plataforma apenas para fins lícitos e de acordo com a finalidade do serviço contratado.
+            </p>
+            <p>
+              É proibido tentar burlar mecanismos de segurança, realizar engenharia reversa, sobrecarregar o servidor ou acessar dados de terceiros sem autorização.
+            </p>
+          </section>
+
+          <!-- Seção 3 -->
+          <section id="secao-3" class="scroll-mt-24 pt-6 border-t border-slate-100">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 text-blue-700 text-sm font-bold shrink-0">3</span>
+              <span>3. Privacidade e Proteção de Dados (LGPD)</span>
+            </h2>
+            <p class="mb-3.5">
+              Os dados coletados durante o login (como nome, e-mail, telefone ou endereço IP) são utilizados exclusivamente para autenticação, segurança da conta e prestação dos serviços, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+            </p>
+            <p>
+              Para mais detalhes sobre como tratamos suas informações, consulte nossa Política de Privacidade.
+            </p>
+          </section>
+
+          <!-- Seção 4 -->
+          <section id="secao-4" class="scroll-mt-24 pt-6 border-t border-slate-100">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 text-blue-700 text-sm font-bold shrink-0">4</span>
+              <span>4. Disponibilidade e Alterações</span>
+            </h2>
+            <p class="mb-3.5">
+              Empregamos esforços contínuos para manter o sistema disponível, mas não garantimos funcionamento ininterrupto livre de falhas técnicas ou manutenções programadas.
+            </p>
+            <p>
+              Reservamo-nos o direito de atualizar estes termos a qualquer momento. O uso continuado da plataforma após as alterações implica na aceitação dos novos termos.
+            </p>
+          </section>
+
+          <!-- Seção 5 -->
+          <section id="secao-5" class="scroll-mt-24 pt-6 border-t border-slate-100">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 text-blue-700 text-sm font-bold shrink-0">5</span>
+              <span>5. Contato</span>
+            </h2>
+            <p class="mb-5">
+              Em caso de dúvidas sobre estes Termos de Serviço, entre em contato pelo e-mail: <a href="mailto:eduardodarosajr@gmail.com" class="font-medium text-blue-600 hover:text-blue-700 underline underline-offset-4 break-all">eduardodarosajr@gmail.com</a> ou pelo WhatsApp <a href="https://wa.me/5511993432643" target="_blank" rel="noopener noreferrer" class="font-medium text-emerald-700 hover:text-emerald-800 underline underline-offset-4 whitespace-nowrap">55-11993432643</a>.
+            </p>
+
+            <!-- Cartões de ação direta para E-mail e WhatsApp -->
+            <div class="no-print grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <a
+                href="mailto:eduardodarosajr@gmail.com"
+                class="flex items-center gap-3.5 p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/70 hover:border-blue-200 transition-all group"
+              >
+                <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <span class="block text-xs font-semibold uppercase tracking-wide text-slate-500">E-mail de contato</span>
+                  <span class="block text-sm font-semibold text-slate-900 truncate">eduardodarosajr@gmail.com</span>
+                </div>
+              </a>
+
+              <a
+                href="https://wa.me/5511993432643"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-3.5 p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/70 hover:border-emerald-200 transition-all group"
+              >
+                <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <span class="block text-xs font-semibold uppercase tracking-wide text-slate-500">WhatsApp</span>
+                  <span class="block text-sm font-semibold text-slate-900 truncate">+55 (11) 99343-2643</span>
+                </div>
+              </a>
+            </div>
+          </section>
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Rodapé limpo e moderno -->
+  <footer class="no-print bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="text-center sm:text-left">
+        <p class="font-medium text-slate-700">Arrumo na hora</p>
+        <p class="text-xs text-slate-500 mt-0.5">Termos de Serviço e Uso • Última atualização: Dezembro de 2026</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm">
+        <a href="mailto:eduardodarosajr@gmail.com" class="hover:text-blue-600 transition-colors">
+          eduardodarosajr@gmail.com
+        </a>
+        <span class="text-slate-300" aria-hidden="true">•</span>
+        <a href="https://wa.me/5511993432643" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition-colors">
+          WhatsApp: 55-11993432643
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script para barra de progresso de leitura, destaque da seção ativa e impressão/PDF -->
+  <script>
+    (function () {
+      const progressBar = document.getElementById('reading-progress');
+      const printBtn = document.getElementById('print-btn');
+      const sections = Array.from(document.querySelectorAll('article section[id]'));
+      const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+
+      // Atualiza a largura da barra de progresso conforme a rolagem da página
+      function updateReadingProgress() {
+        try {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          if (progressBar) {
+            progressBar.style.width = progress.toFixed(2) + '%';
+          }
+        } catch (err) {
+          console.error('Erro ao calcular progresso de leitura:', err);
+        }
+      }
+
+      // Destaca no índice a seção atualmente visível na tela
+      function updateActiveSection() {
+        try {
+          const offset = 150;
+          const currentPos = (window.scrollY || document.documentElement.scrollTop || 0) + offset;
+          let activeId = sections.length > 0 ? sections[0].id : null;
+
+          for (const section of sections) {
+            if (section.offsetTop <= currentPos) {
+              activeId = section.id;
+            }
+          }
+
+          tocLinks.forEach((link) => {
+            const badge = link.querySelector('span:first-child');
+            const isActive = link.getAttribute('data-toc-link') === activeId;
+
+            if (isActive) {
+              link.classList.add('bg-blue-50', 'text-blue-700', 'font-semibold');
+              link.classList.remove('text-slate-700', 'hover:bg-slate-100', 'font-medium');
+              if (badge) {
+                badge.classList.add('bg-blue-600', 'text-white');
+                badge.classList.remove('bg-slate-100', 'text-slate-600');
+              }
+            } else {
+              link.classList.remove('bg-blue-50', 'text-blue-700', 'font-semibold');
+              link.classList.add('text-slate-700', 'hover:bg-slate-100', 'font-medium');
+              if (badge) {
+                badge.classList.remove('bg-blue-600', 'text-white');
+                badge.classList.add('bg-slate-100', 'text-slate-600');
+              }
+            }
+          });
+        } catch (err) {
+          console.error('Erro ao atualizar seção ativa:', err);
+        }
+      }
+
+      // Aciona diálogo de impressão / salvar como PDF do navegador
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          try {
+            window.print();
+          } catch (err) {
+            console.error('Erro ao abrir impressão:', err);
+          }
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        updateReadingProgress();
+        updateActiveSection();
+      }, { passive: true });
+
+      window.addEventListener('resize', updateReadingProgress, { passive: true });
+      window.addEventListener('DOMContentLoaded', () => {
+        updateReadingProgress();
+        updateActiveSection();
+      });
+
+      // Executa imediatamente caso o DOM já esteja pronto
+      updateReadingProgress();
+      updateActiveSection();
+    })();
+  </script>
+</body>
+</html>
